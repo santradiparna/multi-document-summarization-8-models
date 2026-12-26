@@ -1,0 +1,2 @@
+Model,ROUGE-1 F1,ROUGE-2 F1,ROUGE-L F1,BERTScore F1,Factual consistency
+SAGE before RL (supervised only),0.16786,0.08541,0.15383,0.65026,0.92098
