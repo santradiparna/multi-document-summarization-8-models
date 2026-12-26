@@ -1,0 +1,9 @@
+Model,Dataset,Task,Test examples,ROUGE-L F1,BERTScore F1,Factual consistency
+SAGE-MDS RL (proposed),NewsSumm,multi-document (automatic clusters),200,0.38396,0.84816,0.98604
+SAGE-MDS RL (proposed),CNN/DailyMail,single-document,100,0.26753,0.81116,0.98687
+SAGE-MDS RL (proposed),Newsroom,single-document,100,0.21494,0.7652,0.99062
+SAGE-MDS RL (proposed),IndoSum,single-document,100,0.1468,0.64719,0.87365
+CoheraText,NewsSumm,multi-document (automatic clusters),200,0.3907,0.85298,0.98866
+CoheraText,CNN/DailyMail,single-document,100,0.28374,0.82408,0.99672
+CoheraText,Newsroom,single-document,100,0.23253,0.77912,0.98577
+CoheraText,IndoSum,single-document,100,0.26147,0.70317,0.94389

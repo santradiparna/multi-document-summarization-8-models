@@ -1,0 +1,9 @@
+Experiment,ROUGE-L F1,BERTScore F1,Factual consistency,Coverage,Redundancy,Difference in ROUGE-L from A0,Adjusted p-value
+A0 Full SAGE-MDS RL,0.37618,0.84440,0.99088,0.47458,0.16299,,
+A1 Without RL (supervised only),0.36423,0.84136,0.98698,0.45459,0.16696,-0.012,0.411
+A2 Without salience selection (lead sentences),0.36457,0.84206,0.98107,0.43138,0.17344,-0.012,0.438
+A3 Without cross-document aggregation,0.28386,0.81595,0.97365,0.26006,0.01928,-0.092,0.001
+A4 Without factual-support reward,0.37908,0.84567,0.99183,0.48322,0.15336,+0.003,0.448
+A5 Without coverage reward,0.37450,0.84375,0.98885,0.47485,0.17154,-0.002,0.860
+A6 Without redundancy penalty,0.37584,0.84391,0.99157,0.47315,0.16269,-0.000,0.646
+A7 Without KL anchor,0.28775,0.81057,0.82676,0.39418,0.26002,-0.088,0.001

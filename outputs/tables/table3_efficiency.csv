@@ -1,0 +1,9 @@
+Model,Parameters,Trained here,Training time,Peak GPU memory,Inference time (s/example),Measured on
+PEGASUS,571 M,nothing,none,Not Run,1.01,Kaggle T4 GPU
+BART,406 M,nothing,none,Not Run,0.28,Kaggle T4 GPU
+T5,248 M,nothing,none,Not Run,0.61,Kaggle T4 GPU
+PRIMERA,447 M,nothing,none,Not Run,0.96,Kaggle T4 GPU
+LED,162 M,nothing,none,Not Run,0.28,Kaggle T4 GPU
+BigBird-Pegasus,577 M,nothing,none,Not Run,1.17,Kaggle T4 GPU
+CoheraText,265 M,17.2 M,110 min (laptop CPU),Not Run,Not Run,-
+SAGE-MDS RL (proposed),251 M,2.7 M,48 min (20 supervised + 21 candidates + 7 RL),not used (CPU),6.4,laptop CPU

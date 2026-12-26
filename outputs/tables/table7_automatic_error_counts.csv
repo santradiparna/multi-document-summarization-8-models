@@ -1,0 +1,9 @@
+Model,Summaries,With an unsupported name or number,With an unsupported number,With a repeated sentence
+PEGASUS,200,189,82,2
+BART,200,15,1,0
+T5,200,9,1,1
+PRIMERA,200,184,49,0
+LED,200,57,5,11
+BigBird-Pegasus,200,63,63,13
+CoheraText,200,22,1,12
+SAGE-MDS RL (proposed),200,30,2,29
