@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+data/
+*.jsonl.gz
+!results/full_test/coheratext_summaries/*.jsonl.gz
+outputs/weights/**/*.pt
+outputs/weights/**/*.tmp
