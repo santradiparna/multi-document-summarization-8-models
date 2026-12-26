@@ -1,0 +1,59 @@
+{
+ "records": 311396,
+ "records_per_split": {
+  "train": 44523,
+  "excluded-singleton": 255715,
+  "test": 5549,
+  "validation": 5609
+ },
+ "missing_values": {
+  "newspaper_name": 1,
+  "published_date": 0,
+  "headline": 0,
+  "article_text": 0,
+  "human_summary": 0,
+  "news_category": 1,
+  "article_hash": 0,
+  "row_id": 0,
+  "heuristic_cluster_id": 0,
+  "split": 0
+ },
+ "mean_article_words": 335.0,
+ "mean_summary_words": 96.1,
+ "newspaper_names": 2625,
+ "category_names": 4213,
+ "dates_outside_2000_2025": 4343,
+ "records_with_a_normalised_copy": 15966,
+ "train_clusters_removed_for_leakage": 28,
+ "usable_clusters": {
+  "train": 18320,
+  "validation": 2293,
+  "test": 2294
+ },
+ "train_sample": {
+  "kept": 1500,
+  "skipped": {
+   "unrelated": 128
+  },
+  "kinds": {
+   "related": 680,
+   "near_copy": 820
+  }
+ },
+ "validation_sample": {
+  "kept": 40,
+  "skipped": {
+   "unrelated": 5
+  },
+  "kinds": {
+   "related": 19,
+   "near_copy": 21
+  }
+ },
+ "test_kinds": {
+  "related": 1004,
+  "near_copy": 1109,
+  "unrelated": 181
+ },
+ "copy_groups_across_train_and_held_out": 33
+}

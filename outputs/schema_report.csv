@@ -1,0 +1,11 @@
+column,rows,missing,longest_value_characters
+newspaper_name,311396,1,4102
+published_date,311396,0,10
+headline,311396,0,19254
+article_text,311396,0,32213
+human_summary,311396,0,27948
+news_category,311396,1,3492
+article_hash,311396,0,64
+row_id,311396,0,6
+heuristic_cluster_id,311396,0,11
+split,311396,0,18
