@@ -1,0 +1,7 @@
+[     36s] packer epoch 1: reward 0.5366 weights [0.919, 0.846, -0.159, 1.323, 0.735, 1.323]
+[     48s] packer epoch 2: reward 0.5411 weights [0.853, 1.119, -0.395, 1.545, 0.76, 1.461]
+[     59s] packer epoch 3: reward 0.5439 weights [0.77, 1.179, -0.425, 1.755, 0.789, 1.615]
+[     83s] packed train 1500
+[     84s] packed validation 40
+[    129s] packed test 2294
+[    134s] clusters with a number conflict candidate: 24 of 2294

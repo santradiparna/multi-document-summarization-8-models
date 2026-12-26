@@ -1,0 +1,4 @@
+[     35s] cnn_dailymail/SAGE_SFT 12/100 2.68s each
+[    132s] cnn_dailymail/SAGE_SFT 48/100 2.67s each
+[    231s] cnn_dailymail/SAGE_SFT 84/100 2.71s each
+[    278s] cnn_dailymail/SAGE_SFT finished 100 in 4.6 min

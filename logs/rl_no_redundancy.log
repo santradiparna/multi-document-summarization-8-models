@@ -1,0 +1,9 @@
+[     52s] {"pg_loss": -0.0156, "kl": 0.0064, "gain_corr": 0.1093, "update": 5}
+[    101s] {"pg_loss": -0.3222, "kl": 0.0199, "gain_corr": 0.0127, "update": 10}
+[    153s] {"pg_loss": -0.041, "kl": 0.0326, "gain_corr": 0.4108, "update": 15}
+[    203s] {"pg_loss": -0.3085, "kl": 0.0256, "gain_corr": 0.2113, "update": 20}
+[    250s] {"pg_loss": -0.2084, "kl": 0.0368, "gain_corr": 0.2014, "update": 25}
+[    297s] {"pg_loss": 0.1094, "kl": 0.027, "gain_corr": 0.4063, "update": 30}
+[    346s] {"pg_loss": 0.024, "kl": 0.0345, "gain_corr": 0.5093, "update": 35}
+[    394s] {"pg_loss": -0.183, "kl": 0.0289, "gain_corr": 0.3843, "update": 40}
+[    394s] trained in 6.5 min

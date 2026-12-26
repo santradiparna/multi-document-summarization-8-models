@@ -1,0 +1,15 @@
+[     52s] trainable parameters 2,722,688; steps 60
+[    152s] step 5/60 loss 1.9797
+[    252s] step 10/60 loss 2.2894
+[    345s] step 15/60 loss 2.1463
+[    444s] step 20/60 loss 1.9641
+[    543s] step 25/60 loss 1.9771
+[    641s] step 30/60 loss 1.9982
+[    740s] step 35/60 loss 1.8382
+[    842s] step 40/60 loss 2.0415
+[    940s] step 45/60 loss 1.7916
+[   1043s] step 50/60 loss 1.7934
+[   1146s] step 55/60 loss 1.8256
+[   1245s] step 60/60 loss 1.7986
+[   1245s] trained in 19.9 min
+[   1456s] validation {"rouge": 0.4303, "bertscore": 0.8596, "support": 0.9968, "coverage": 0.6143, "redundancy": 0.0917, "length": 0.0537, "reward": 0.6632, "words": 77.05}

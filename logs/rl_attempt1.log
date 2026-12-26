@@ -1,0 +1,10 @@
+[     75s] {"pg_loss": -0.0226, "kl": 0.0476, "gain_corr": 0.1736, "update": 5}
+[    125s] {"pg_loss": -0.3223, "kl": 0.2979, "gain_corr": 0.2119, "update": 10}
+[    176s] {"pg_loss": -0.0063, "kl": 0.8699, "gain_corr": 0.5164, "update": 15}
+[    225s] {"pg_loss": -0.2841, "kl": 1.5672, "gain_corr": 0.7468, "update": 20}
+[    280s] {"pg_loss": -0.231, "kl": 2.6324, "gain_corr": 0.6408, "update": 25}
+[    342s] {"pg_loss": -0.0677, "kl": 2.6383, "gain_corr": 0.4734, "update": 30}
+[    393s] {"pg_loss": -0.1097, "kl": 3.6858, "gain_corr": 0.5842, "update": 35}
+[    443s] {"pg_loss": -0.6141, "kl": 4.1555, "gain_corr": 0.8931, "update": 40}
+[    443s] trained in 7.1 min
+[    673s] validation {"rouge": 0.2946, "bertscore": 0.8141, "support": 0.8727, "coverage": 0.56, "redundancy": 0.3003, "length": 0.0262, "reward": 0.5357, "words": 82.45}
