@@ -1,143 +1,144 @@
-# Multi-document news summarisation: eight models compared
+# SAGE-MDS RL: multi-document news summarization with reinforcement learning
 
-Seven models from our project, plus **CoheraText**, the model proposed in:
+SAGE-MDS RL (Salience-Aware Grounded Evidence for Multi-Document Summarization with Reinforcement Learning) is our proposed
+three-agent model. This repository holds its code and compares it with seven models on four datasets, each reported separately:
+**PEGASUS, BART, T5, PRIMERA, LED, BigBird-Pegasus** and **CoheraText**.
 
-> M. Motghare, M. Agarwal, A. Agrawal, "Summarizing India's News: IndoSumm and CoheraText for Multi-Document
-> Abstractive Summarization", *IETE Technical Review*, 2026. https://doi.org/10.1080/02564602.2026.2703143
+CoheraText is the model of M. Motghare, M. Agarwal, A. Agrawal, "Summarizing India's News: IndoSumm and CoheraText for
+Multi-Document Abstractive Summarization", IETE Technical Review, 2026, https://doi.org/10.1080/02564602.2026.2703143. We found no
+published weights, so it is our own re-implementation from the paper's equations.
 
-CoheraText here is **our own re-implementation from the paper's equations**. We found no published trained weights.
-It differs from the paper in several ways, [listed below](#coheratext-differences-from-the-paper).
+**This is a pilot.** SAGE-MDS RL was trained on 480 clusters (supervised) and 80 clusters (RL) on a laptop CPU, not on the full dataset.
 
-## Results on the full test sets
+## Results by dataset
 
-All eight models are scored on every test example of NewsSumm, CNN/DailyMail and IndoSum. Scores are F1 × 100. Reward is the
-project's combined score × 100. R-1, R-2 and R-L are ROUGE-1, ROUGE-2 and ROUGE-L. The best score is in bold.
+| Dataset | Task | Results | Test examples |
+|---|---|---|---:|
+| NewsSumm | multi-document | [outputs/newssumm](outputs/newssumm/README.md) | 200 |
+| CNN/DailyMail | single-document | [outputs/cnn_dailymail](outputs/cnn_dailymail/README.md) | 100 |
+| Newsroom | single-document | [outputs/newsroom](outputs/newsroom/README.md) | 100 |
+| IndoSum | single-document, Indonesian | [outputs/indosum](outputs/indosum/README.md) | 100 |
 
-**NewsSumm** (multi-document, 2,294 examples)
+All tables, including ablation, efficiency and the full test sets: [outputs/RESULTS.md](outputs/RESULTS.md).
 
-| Model | R-1 | R-2 | R-L | BERTScore | Reward |
+### NewsSumm, five evaluation parameters
+
+| Model | ROUGE-1 F1 | ROUGE-2 F1 | ROUGE-L F1 | BERTScore F1 | Factual consistency |
 |---|---:|---:|---:|---:|---:|
-| **CoheraText** | **50.7** | **29.6** | **38.4** | **85.2** | **42.7** |
-| BART | 47.0 | 27.1 | 35.6 | 84.5 | 39.8 |
-| LED | 47.2 | 26.3 | 34.2 | 82.9 | 39.3 |
-| PRIMERA | 42.3 | 16.2 | 25.2 | 80.9 | 36.2 |
-| PEGASUS | 39.5 | 13.4 | 23.0 | 79.8 | 34.2 |
-| T5 | 37.1 | 22.0 | 29.2 | 81.8 | 32.8 |
-| SAGE-MDS RL (our proposed model) | 32.4 | 18.9 | 26.1 | 81.4 | 30.7 |
-| BigBird-Pegasus | 21.9 | 3.3 | 15.3 | 68.9 | 22.3 |
+| PEGASUS | 0.398 | 0.144 | 0.235 | 0.799 | 0.677 |
+| BART | 0.463 | 0.267 | 0.349 | 0.844 | 0.992 |
+| T5 | 0.372 | 0.224 | 0.294 | 0.821 | 0.994 |
+| PRIMERA | 0.429 | 0.166 | 0.255 | 0.811 | 0.744 |
+| LED | 0.474 | 0.273 | 0.346 | 0.827 | 0.969 |
+| BigBird-Pegasus | 0.212 | 0.032 | 0.152 | 0.681 | 0.246 |
+| CoheraText | 0.512 | 0.306 | 0.391 | 0.853 | 0.989 |
+| SAGE-MDS RL (proposed) | 0.501 | 0.289 | 0.384 | 0.848 | 0.986 |
 
-**CNN/DailyMail** (one article per summary, 11,490 examples)
+### What the results show
 
-| Model | R-1 | R-2 | R-L | BERTScore | Reward |
-|---|---:|---:|---:|---:|---:|
-| BART | **44.5** | **21.3** | **30.9** | **83.0** | **39.3** |
-| **CoheraText** | 39.1 | 17.5 | 26.9 | 81.3 | 35.1 |
-| SAGE-MDS RL (our proposed model) | 39.0 | 17.8 | 27.8 | 81.3 | 34.9 |
-| T5 | 39.0 | 17.8 | 27.8 | 81.3 | 34.9 |
-| PRIMERA | 34.7 | 12.4 | 20.8 | 79.6 | 33.3 |
-| PEGASUS | 33.3 | 11.3 | 19.7 | 79.0 | 32.4 |
-| LED | 36.3 | 15.8 | 22.9 | 80.3 | 32.2 |
-| BigBird-Pegasus | 14.0 | 1.6 | 10.4 | 67.1 | 18.4 |
+- **NewsSumm:** CoheraText has the highest ROUGE and BERTScore, and SAGE-MDS RL is second. The difference between them is not
+  statistically significant (ROUGE-L -0.007, 95% CI -0.023 to +0.009). In ROUGE-L, SAGE-MDS RL is significantly better than all six
+  baselines. In BERTScore it is not significantly better than BART.
+- **Much of this lead comes from training.** A plain T5 trained like CoheraText, but without CoheraText's modules, also reaches
+  ROUGE-L 0.389. The six baselines were not trained on NewsSumm.
+- **Reinforcement learning did not improve the scores.** After RL, no metric improved significantly on any dataset. On IndoSum,
+  factual consistency fell from 0.921 to 0.874. The RL stage was very short (40 updates).
+- **Ablation:** removing cross-document aggregation or the KL anchor lowers ROUGE-L by about 0.09. The other changes have no
+  significant effect.
+- **Other datasets:** the proposed model is not the best on any of them. BART leads on CNN/DailyMail, T5 on Newsroom and LED on
+  IndoSum. IndoSum is Indonesian, and SAGE-MDS RL is weak there (ROUGE-L 0.147).
 
-**IndoSum** (Indonesian, one article per summary, 18,774 examples)
+Factual consistency is an automatic proxy: the share of names and numbers in the summaries that occur in the source articles. It is
+not a measure of truth, and copying the source raises it.
 
-| Model | R-1 | R-2 | R-L | BERTScore | Reward |
-|---|---:|---:|---:|---:|---:|
-| LED | **59.4** | **52.2** | **56.3** | **81.4** | **55.5** |
-| BART | 50.1 | 41.3 | 46.7 | 80.0 | 47.3 |
-| SAGE-MDS RL (our proposed model) | 37.1 | 28.3 | 34.9 | 72.7 | 37.2 |
-| T5 | 37.1 | 28.3 | 34.9 | 72.7 | 37.2 |
-| **CoheraText** | 33.1 | 22.1 | 30.9 | 72.0 | 34.5 |
-| PRIMERA | 4.9 | 1.4 | 4.0 | 63.2 | 12.9 |
-| PEGASUS | 4.2 | 1.0 | 3.5 | 62.4 | 12.3 |
-| BigBird-Pegasus | 0.4 | 0.0 | 0.4 | 55.3 | 8.5 |
+## Repository structure
 
-SAGE-MDS RL selects articles and then uses T5. With one article there is nothing to select, so on CNN/DailyMail and IndoSum
-its scores equal T5's. In a sample of 200 NewsSumm clusters its selector kept about one article per cluster (202 of 477
-articles), so T5 sees less of the story.
+```text
+├── configs/              data.yaml, model.yaml, rl.yaml
+├── data/
+│   ├── raw/              original datasets (not included, see data/README.md)
+│   ├── processed/        written by the code
+│   └── splits/           frozen example ids, one folder per dataset
+├── sage_mds/             the proposed model, one file per module
+├── models/               the eight models, one file each
+│   └── core/             data loading, generation loop and metrics shared by them
+├── tests/                unit tests
+├── outputs/
+│   ├── newssumm/ cnn_dailymail/ newsroom/ indosum/     predictions, metrics and tables of each dataset
+│   ├── ablation/         predictions and metrics of the ablation study
+│   ├── full_test/        scores on the full test sets
+│   ├── sft_best/ rl/     trained parts of SAGE-MDS RL before and after RL
+│   └── tables/           tables across datasets
+├── logs/                 training logs
+├── requirements.txt
+└── README.md
+```
 
-### CoheraText against SAGE-MDS RL
+### Modules of SAGE-MDS RL (`sage_mds/`)
 
-Difference in points, with a paired bootstrap 95% interval:
+| Module | File |
+|---|---|
+| 1 Data audit | `data_audit.py` |
+| 2 Clusters and splits | `cluster_builder.py` |
+| 3 Preprocessing, document packing | `preprocess.py`, `document_packer.py` |
+| 4 Salience and evidence selection (agent A1) | `salience_selector.py` |
+| 5 Cross-document aggregation (agent A2) | `cross_document_encoder.py` |
+| 6 Summary generator (agent A3) | `generator.py`, `inference.py` |
+| 7 Supervised fine-tuning | `sft_trainer.py` |
+| 8 Reward and reinforcement learning | `reward_engine.py`, `rl_trainer.py` |
+| 9 Evidence checker | `evidence_checker.py` |
+| 10 Evaluation, ablations, tables | `evaluate.py`, `ablations.py`, `tables.py` |
 
-| Dataset | Metric | Difference | 95% interval | CoheraText is |
-|---|---|---:|---:|---|
-| NewsSumm | ROUGE-L | +12.3 | +11.7 to +12.9 | higher |
-| NewsSumm | Reward | +12.0 | +11.5 to +12.5 | higher |
-| CNN/DailyMail | ROUGE-L | −0.9 | −1.1 to −0.7 | lower |
-| CNN/DailyMail | Reward | +0.2 | +0.0 to +0.3 | higher |
-| IndoSum | ROUGE-L | −4.1 | −4.3 to −3.8 | lower |
-| IndoSum | Reward | −2.6 | −2.9 to −2.4 | lower |
-
-On CNN/DailyMail the two models are close: SAGE-MDS RL is slightly ahead on ROUGE-L, and the Reward difference is close to zero.
-
-### Newsroom
-
-The seven models were scored on 5,000 of the 108,633 Newsroom test examples, so there is no full test to compare with.
-On a random sample of 100 examples (ROUGE-L / Reward): SAGE-MDS RL and T5 **29.3 / 33.4**, CoheraText 23.3 / 30.6, LED 20.3 / 28.5,
-BART 20.0 / 27.8, PEGASUS 13.9 / 25.6, PRIMERA 13.9 / 25.4, BigBird-Pegasus 7.3 / 16.1.
-
-### Does the CoheraText architecture help, or the training?
-
-CoheraText was trained on NewsSumm, and the writers of the other seven models were not. To separate the two effects we
-trained a control: the same Flan-T5-base with the same training and none of the CoheraText modules.
-
-| NewsSumm, 200 examples | R-1 | R-2 | R-L | BERTScore | Reward |
-|---|---:|---:|---:|---:|---:|
-| CoheraText | 51.2 | 30.6 | 39.1 | 85.3 | 43.4 |
-| T5 fine-tuned (control) | 50.8 | 30.1 | 38.9 | 85.2 | 43.0 |
-| T5, no training | 37.2 | 22.4 | 29.4 | 82.1 | 33.0 |
-
-**There is no clear difference between CoheraText and the control** (ROUGE-L +0.2, 95% interval −0.7 to +1.1).
-In this setup, nearly all of CoheraText's lead on NewsSumm comes from the training on NewsSumm and not from its
-architecture. This holds for our small re-implementation; it does not show that the paper's full model has no benefit.
-The control was tested on these 200 NewsSumm examples only, not on the full test sets.
-
-### Files
-
-- `results/full_test/`: scores of all eight models on every example of the three full test sets, the comparison tables, and the
-  CoheraText summaries
-- `results/results_table.tex`: all tables in LaTeX. `results/comparison_report.tex`: a short report
-- `results/comparison_8_models.csv`, `results/coheratext_vs_each_model.csv`, `results/per_example/`: the earlier test on random
-  samples of 100 to 200 examples, which includes the control and Newsroom
-- `outputs/predictions/`: the generated summaries of those samples
-
-## Limits of this comparison
-
-- The control (200 NewsSumm examples) and Newsroom (100 examples) use random samples (seed 42), not full test sets.
-- CoheraText had training on NewsSumm and the other writers did not. The control above shows how much this matters.
-- NewsSumm articles were grouped into clusters automatically, so some reference summaries do not match their articles.
-- Four of the 2,294 NewsSumm test summaries share more than 20% of their 8-word phrases with the training data. Training
-  clusters that contain a complete article or summary from the test set were removed.
-- IndoSum BERTScore uses a multilingual model and cannot be compared with the other datasets.
-- These scores cannot be compared with the paper's. The paper tests on IndoSumm (Indian news in English), which is a
-  different dataset from IndoSum (Indonesian) used here.
-
-## Models
+### Models (`models/`)
 
 | File | Model | Weights |
 |---|---|---|
-| `models/coheratext.py` | CoheraText | trained here, on top of `google/flan-t5-base` |
-| `models/sage_mds_rl.py` | SAGE-MDS RL (our proposed model) | selector trained by us, writer `google/flan-t5-base` |
-| `models/bart.py` | BART | `facebook/bart-large-cnn` |
-| `models/t5.py` | T5 | `google/flan-t5-base` |
-| `models/pegasus.py` | PEGASUS | `google/pegasus-multi_news` |
-| `models/primera.py` | PRIMERA | `allenai/PRIMERA-multinews` |
-| `models/led.py` | LED | `allenai/led-base-16384` |
-| `models/bigbird_pegasus.py` | BigBird-Pegasus | `google/bigbird-pegasus-large-arxiv` |
+| `sage_mds_rl.py` | SAGE-MDS RL (proposed) | trained here on top of `google/flan-t5-base`; included in `outputs/rl/` |
+| `coheratext.py` | CoheraText | trained here on top of `google/flan-t5-base`; not included (67 MB), the training command creates them |
+| `pegasus.py` | PEGASUS | `google/pegasus-multi_news` |
+| `bart.py` | BART | `facebook/bart-large-cnn` |
+| `t5.py` | T5 | `google/flan-t5-base` |
+| `primera.py` | PRIMERA | `allenai/PRIMERA-multinews` |
+| `led.py` | LED | `allenai/led-base-16384` |
+| `bigbird_pegasus.py` | BigBird-Pegasus | `google/bigbird-pegasus-large-arxiv` |
 
-`core/` holds what they share: data loading, the generation loop and the metrics. The seven models' summaries were
-produced earlier in our project's evaluation; the files here use the same settings.
+`sage_selector_v1.py` is the first version of our model, an RL article selector followed by T5. The full test sets were scored with it.
 
-We ran each file again on two NewsSumm examples. Six models gave exactly the earlier summaries. BigBird-Pegasus did not:
-its output changes with the padding of a batch, and the earlier run used larger batches. With the input padded to 1,088
-tokens it gave the earlier summaries again.
+## Run it
+
+Put the datasets in `data/raw/` first (see [data/README.md](data/README.md)).
+
+```bash
+pip install -r requirements.txt
+python -m unittest discover -s tests
+
+# proposed model: audit, packing, supervised training, reinforcement learning
+python -m sage_mds audit
+python -m sage_mds pack
+python -m sage_mds encode train validation ablation ablation_lead
+python -m sage_mds sft
+python -m sage_mds candidates
+python -m sage_mds rl
+
+# summaries for one dataset; the other datasets work the same way
+python models/sage_mds_rl.py newssumm
+python models/sage_mds_rl.py newssumm --sft
+python models/coheratext.py train --steps 1000
+python models/coheratext.py generate --dataset newssumm --limit 200
+python models/bart.py --dataset newssumm --limit 200
+
+# metrics and tables
+python -m sage_mds score newssumm/SAGE_MDS_RL newssumm/CoheraText newssumm/BART
+python -m sage_mds tables
+```
+
+Use `--limit 100` for the other three datasets and `--limit 0` for a full test set. Set `SAGE_WORK` to write a new run to another folder.
 
 ## CoheraText: differences from the paper
 
 | Part | Paper | Here |
 |---|---|---|
-| Backbone | PEGASUS tokenizer | Flan-T5-base and its tokenizer, the same writer as SAGE-MDS RL |
+| Backbone | PEGASUS tokenizer | Flan-T5-base and its tokenizer |
 | Trained parts | no frozen parts mentioned | new modules and LoRA (rank 16) on the decoder; the pretrained encoder is frozen |
 | Training data | IndoSumm, up to 10 epochs, batch 32, A100 GPU | 1,000 NewsSumm clusters, 1 pass, effective batch 4, laptop CPU |
 | Learning rate | 5e-5 | 3e-4 for new modules, 1e-3 for LoRA |
@@ -151,40 +152,12 @@ tokens it gave the earlier summaries again.
 | λ1 and λ2 | not given | 0.1 and 0.1 |
 | Near-duplicate removal | MinHash and cosine similarity | exact Jaccard similarity on 5-word phrases, threshold 0.8 |
 
-The fusion gate stayed near its starting value of 0.98 during training, so the memory had little influence on the output.
+## Limitations
 
-## Run it
-
-```
-pip install -r requirements.txt
-
-python models/coheratext.py train --steps 1000
-python models/coheratext.py generate --dataset newssumm --limit 200
-python models/bart.py --dataset newssumm --limit 200        # the other model files work the same way
-
-python evaluate.py score --dataset newssumm --limit 200
-python evaluate.py table
-python make_latex.py
-```
-
-The control uses the same commands with `--plain`. Use `--limit 100` for the other three datasets.
-
-For the full test sets, use `--limit 0` when generating and scoring, then build the comparison from the score files:
-
-```
-python full_test.py collect <folder with the seven models' scores> <folder with CoheraText's scores>
-python full_test.py table
-python make_latex.py
-```
-
-The full CoheraText test ran on Kaggle (two T4 GPUs).
-
-The datasets are not included because they have their own licences. Put `<dataset>_test.jsonl.gz` and
-`newssumm_train.jsonl.gz` in `data/`, or set `MDS_DATA` to their folder. Each line is one JSON object:
-
-```
-{"id": "...", "articles": ["...", "..."], "references": ["..."]}
-```
-
-Dataset names: `newssumm`, `cnn_dailymail`, `indosum`, `newsroom`. The CoheraText weights are not in the repository
-either; the training command creates them.
+- NewsSumm has no event ids and no summary per event. Its clusters were built automatically and were not checked by people.
+- SAGE-MDS RL and CoheraText were trained on NewsSumm. The six baselines are published checkpoints without that training, so part
+  of the difference on NewsSumm comes from training and not from the architecture.
+- The two trained models used different amounts of data: SAGE-MDS RL 560 clusters for its generator, CoheraText 1,000.
+- SAGE-MDS RL reads at most 384 tokens of selected sentences. The baselines read 1,024 or 4,096 tokens.
+- One seed (42). No human evaluation. Peak GPU memory was not measured.
+- Scores cannot be compared with the CoheraText paper, which tests on IndoSumm (Indian news in English). IndoSum here is Indonesian.

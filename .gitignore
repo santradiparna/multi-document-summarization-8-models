@@ -1,7 +1,10 @@
+data/raw/*
+data/processed/*
+!data/*/README.md
+outputs/packed/
+outputs/candidates.jsonl
+outputs/number_conflicts_test.json
+outputs/coheratext/*.pt
+outputs/t5_finetuned/*.pt
+*.tmp
 __pycache__/
-*.pyc
-data/
-*.jsonl.gz
-!results/full_test/coheratext_summaries/*.jsonl.gz
-outputs/weights/**/*.pt
-outputs/weights/**/*.tmp
