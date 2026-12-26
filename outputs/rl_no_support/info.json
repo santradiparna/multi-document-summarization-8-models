@@ -1,0 +1,10 @@
+{
+ "updates": 40,
+ "aggregator": true,
+ "off": [
+  "support"
+ ],
+ "kl": 1.0,
+ "seed": 42,
+ "seconds": 420.1156816482544
+}
