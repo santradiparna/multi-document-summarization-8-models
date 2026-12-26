@@ -1,0 +1,16 @@
+checkpoint: google/flan-t5-base
+max_input_tokens: 384
+max_output_tokens: 128
+num_beams: 2
+packer:                   # agent A1
+  sentences_max: 60
+  epochs: 3
+  lr: 0.05
+  coverage_weight: 0.3
+aggregator:               # agent A2
+  dim: 128
+  heads: 4
+  max_docs: 8
+lora:                     # agent A3: trainable part of the Flan-T5 decoder
+  rank: 16
+  alpha: 32

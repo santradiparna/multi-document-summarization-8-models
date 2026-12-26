@@ -1,0 +1,7 @@
+# Data settings. Paths are relative to the repository and can be changed with environment variables (see data/README.md).
+seed: 42
+train_clusters: 1500      # clusters drawn from the training split for the pilot
+val_clusters: 40
+ablation_clusters: 120    # NewsSumm test clusters used for the ablation study
+unrelated_below: 0.02     # a cluster is dropped from training when an article shares less than this with all others
+near_copy_from: 0.8
